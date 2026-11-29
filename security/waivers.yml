@@ -34,3 +34,12 @@ waivers:
       127.0.0.1 rather than every interface.
     expires: 2027-01-31
     owner: maintainers
+
+  - id: GITLEAKS-test-http-fixture-key
+    tool: gitleaks
+    rule: generic-api-key
+    file: .gitleaksignore
+    reason: >-
+      Commit 70456e7 introduced a made-up API key as a fixture in client/tests/test_http.py; it was never a real credential and was replaced by an obviously fake value in the next commit. The secrets scan covers full history, so the historical finding is ignored by fingerprint rather than rewriting a pushed commit.
+    expires: 2027-05-31
+    owner: maintainers
