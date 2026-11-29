@@ -13,7 +13,7 @@
 FROM ghcr.io/astral-sh/uv:0.11.28@sha256:0f36cb9361a3346885ca3677e3767016687b5a170c1a6b88465ec14aefec90aa AS uv
 
 # --- builder ----------------------------------------------------------------
-FROM cgr.dev/chainguard/wolfi-base@sha256:8acb3a7694eda954b3ad4256aec3291bdd92715d7a8c030abd1a21546337b4e4 AS builder
+FROM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS builder
 
 # Wolfi's package repository is rolling, so a pinned base does not pin what apk
 # installs. Every package added here is pinned, including transitive ones, or a
@@ -59,7 +59,7 @@ COPY src/ ./src/
 RUN uv sync --frozen --no-dev --no-editable
 
 # --- runtime ----------------------------------------------------------------
-FROM cgr.dev/chainguard/wolfi-base@sha256:8acb3a7694eda954b3ad4256aec3291bdd92715d7a8c030abd1a21546337b4e4 AS runtime
+FROM cgr.dev/chainguard/wolfi-base@sha256:f451ed0bb366a673c00f8c785c525714aee443096c7e2376b7b98aa0b74c88d7 AS runtime
 
 # tzdata is not optional here: everything this service schedules is in UTC, and
 # without the zone database psycopg cannot resolve the server's timezone.
