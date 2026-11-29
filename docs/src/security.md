@@ -11,11 +11,10 @@ tags: docs
 ## No baked identity
 
 The published image contains **no TNS credential**. A `tns_marker` and a bot
-`api_key` identify a *specific TNS account*, so shipping one would mean everyone
+`api_key` identify a *specific person or account*, so shipping one would mean everyone
 running the image was impersonating its author.
 
-Each deployer registers their own account or bot and supplies it as
-configuration. The repository's `.env.example` carries only obvious placeholders,
+Each deployer supplies their own as configuration. The repository's `.env.example` carries only obvious placeholders,
 and Gitleaks plus secret push-protection guard against a real one slipping in.
 
 There is no anonymous fallback: with no credential configured, the download
@@ -60,10 +59,8 @@ implementation detail shared with named consumers, not something to expose.
 
 ## Image hardening
 
-- Multi-stage **Wolfi** build; compilers and build tooling exist only in the
-  builder stage.
-- Base images are **digest-pinned**, so a rebuild cannot silently pick up a
-  different image.
+- Multi-stage **Wolfi** build. Dependencies install from prebuilt wheels, so no stage has a compiler.
+- Base images are **digest-pinned** and every `apk` package is **version-pinned**, so a rebuild cannot silently pick up different ones.
 - Runs as **non-root** (uid 10001).
 - Compose runs it with a **read-only root filesystem** and `no-new-privileges`.
 - Debugging tools live in an ephemeral sidecar, never baked into the production
