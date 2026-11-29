@@ -33,7 +33,7 @@ from tns_mirror_client import (
 from tns_mirror_client import client as client_module
 
 BASE = "http://mirror.example/tns-mirror/api/"
-KEY = "k_9e04d1c2b3a4f5e6d7c8b9a0"
+KEY = "test-fixture-not-a-real-key"
 
 META = {
     "schema_version": 1,
@@ -99,7 +99,8 @@ class FakeAdapter(BaseAdapter):
         answer = self.handler(request)
         if isinstance(answer, Exception):
             raise answer
-        status, body, headers = answer if len(answer) == 3 else (*answer, {})
+        status, body, *rest = answer
+        headers = rest[0] if rest else {}
         response = requests.Response()
         response.status_code = status
         response._content = body if isinstance(body, bytes) else json.dumps(body).encode()

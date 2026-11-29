@@ -1,0 +1,2 @@
+# Registered in security/waivers.yml (GITLEAKS-test-http-fixture-key).
+70456e78596c1293de6e4bb3c012a7790bbb4164:client/tests/test_http.py:generic-api-key:36
